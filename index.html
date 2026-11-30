@@ -152,7 +152,7 @@ const meta=()=>info([['Jenis Ekstrakurikuler',c().jenis],['Semester / Tahun',`${
 function rep(){const D=on(),st=sts(),B=BL[+S.ym.slice(5)-1]+' '+S.ym.slice(0,4);let o='';
 if(!D.length){$('#rep').innerHTML='<p class="np">Tidak ada pertemuan aktif.</p>';return}
 if(mode=='p'){
-const hs=D.map((k,i)=>`<th>Minggu ${RM[i]}<br><small>${dt(k).getDate()}</small></th>`).join('');
+const hs=D.map((k,i)=>`<th>Minggu ${RM[i]}<br><small>${tgl(k)}</small></th>`).join('');
 const jr=D.map((k,i)=>{const m=S.meets[k],h=Object.keys(m.hadir).filter(x=>m.hadir[x]&&x<st.length).length;return`<tr><td class="c">${i+1}</td><td>${hr(k)}/${tgl(k)}</td><td class="c">${esc(m.waktu)}</td><td>${esc(m.materi)}</td><td class="c">${h}</td><td class="c">${st.length-h}</td><td class="c">${st.length}</td><td class="c">Presensi Terlampir</td></tr>`}).join('');
 o+=pg(`${kop()}<h3>JURNAL KEGIATAN PENGEMBANGAN DIRI</h3>${info([['Jenis Ekstrakurikuler',c().jenis],['Jumlah Peserta',st.length+' Siswa'],['Semester / Tahun',`${c().sem} / ${c().tahun}`]])}<table class="t"><tr><th rowspan="2">No</th><th rowspan="2">Hari / Tanggal</th><th rowspan="2">Waktu</th><th rowspan="2">Materi</th><th colspan="3">Presensi Siswa</th><th rowspan="2">Keterangan</th></tr><tr><th>Hadir</th><th>Tidak Hadir</th><th>Jumlah Peserta</th></tr>${jr}</table>${sig([{pre:'&nbsp;',role:'Pembina Ekstrakurikuler,',name:c().pembina,nip:c().nipPb},{pre:`Kaliwungu, ${eom()}`,role:'Pelatih Ekstrakurikuler,',name:c().pelatih,nip:c().nipPl}])}${sig([KS('Mengetahui'),WK()])}`);
 const hp=(t,rows)=>pg(`${kop()}<h3>${t}<br>KEGIATAN PENGEMBANGAN DIRI</h3>${meta()}<table class="t"><tr><th rowspan="2">No</th><th rowspan="2">Nama</th><th colspan="${D.length}">Pertemuan Bulan ${B}</th></tr><tr>${hs}</tr>${rows.map((n,i)=>`<tr><td class="c">${i+1}</td><td>${esc(n)}</td>${D.map(()=>'<td style="height:26px"></td>').join('')}</tr>`).join('')}</table>${sig([KS('Mengetahui'),{pre:`Kaliwungu, ${eom()}`,...WK()}])}`);
@@ -167,3 +167,4 @@ o+=pg(`<h3>DOKUMENTASI KEGIATAN ${esc(c().jenis)}</h3><div class="ph">${fotos.ma
 $('#rep').innerHTML=o}
 go('d');
 </script></body></html>
+
