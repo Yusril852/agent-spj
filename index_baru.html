@@ -1,0 +1,169 @@
+﻿<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Laporan Bulanan Ekstra Rebana</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f4ef;--fg:#1c1b19;--card:#fff;--bd:#d9d4c8;--ac:#1f6f5c;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#181a19;--fg:#ece9e2;--card:#232624;--bd:#3a3f3c;--ac:#4cb89d;--on:#10201b}}
+:root[data-theme="dark"]{--bg:#181a19;--fg:#ece9e2;--card:#232624;--bd:#3a3f3c;--ac:#4cb89d;--on:#10201b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.ui{max-width:1000px;margin:auto;padding:12px}
+h1{font-size:20px;margin:6px 0}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+button,.btn{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--fg);padding:6px 12px;border-radius:8px;cursor:pointer}
+button.on,button.pri{background:var(--ac);color:var(--on);border-color:var(--ac)}
+button.del{border-color:#c94a4a;color:#c94a4a}
+button.sm{padding:2px 6px;font-size:11px;border-radius:5px;margin-top:2px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px;margin:10px 0}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+label{display:block;font-size:12px;opacity:.85}
+input:not([type=checkbox]),textarea,select{width:100%;box-sizing:border-box;font:inherit;padding:5px 7px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--fg)}
+.sc{overflow-x:auto}
+table.u{border-collapse:collapse;font-size:13px}
+table.u td,table.u th{border:1px solid var(--bd);padding:3px 6px;text-align:center}
+table.u td:first-child{text-align:left;white-space:nowrap}
+small{opacity:.75}
+#rep{display:none;overflow-x:auto;padding:0 8px 24px}
+.page{background:#fff;color:#000;font:12px/1.4 "Times New Roman",serif;width:215mm;min-height:330mm;margin:12px auto;padding:12mm;box-sizing:border-box;box-shadow:0 1px 6px rgba(0,0,0,.25)}
+.kop{display:grid;grid-template-columns:20mm 1fr 20mm;align-items:center;gap:1mm;margin:0 0 8px;padding-bottom:4px;border-bottom:4px double #000;text-align:center;color:#000}.kop img{height:24mm;width:auto;max-width:20mm;object-fit:contain;justify-self:center}.kop .tx{white-space:nowrap;line-height:1.3}.kop .l1{font:14pt Arial,Helvetica,sans-serif}.kop .l2{font:bold 16pt Arial,Helvetica,sans-serif}.kop .l3{font:12pt "Times New Roman",serif}.kop .l4{font:11pt Calibri,Carlito,sans-serif;color:#0563c1}
+.page h3{text-align:center;margin:8px 0;font-size:14px}
+.t{border-collapse:collapse;width:100%;margin:6px 0}.t td,.t th{border:1px solid #000;padding:2px 4px;vertical-align:top}
+.c{text-align:center}.in td{border:0;padding:0 4px 0 0}.in td:first-child{width:130px}
+.sg{display:flex;justify-content:space-between;gap:8px;margin-top:14px;text-align:center}.sg div{flex:1}
+.ph{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ph img{width:100%;height:60mm;object-fit:cover}
+.page p{margin:4px 0;text-align:justify}.page ul{margin:2px 0 6px}
+@media print{
+  @page{size:215mm 330mm;margin:0}
+  .np{display:none!important}
+  body{background:#fff;margin:0;padding:0}
+  #rep{display:block!important;padding:0;margin:0;overflow:visible}
+  .page{margin:0;box-shadow:none;width:215mm;min-height:330mm;padding:12mm;box-sizing:border-box;page-break-after:always;break-after:page}
+  .page:last-child{page-break-after:auto;break-after:auto}
+}
+</style></head><body>
+<div class="ui np"><h1>Laporan Bulanan Ekstrakurikuler Rebana</h1>
+<nav id="nav"></nav><div id="ui"></div></div>
+<section id="rep"></section>
+<script>
+const $=s=>document.querySelector(s);
+const BL=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const HR=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const ORD=['Pertama','Kedua','Ketiga','Keempat','Kelima','Keenam'],RM=['I','II','III','IV','V','VI'];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SISWA='AISYA NUR LATIFA|7A;BAHRUL AMIQ|7A;ZAKY DAFFA NUR ROHHIM|7C;AYU PUTRI RASYA|7D;AZZHURA SALSABILA|7D;FARIZ NAUFAL YULIANTO|7D;MEISYA NUR ARINI|7D;RESTU DHANILO HARYANTO|7D;AXEL AGUNG YUWONO|7E;MAULANA RAFFI SAPUTRA|7E;DWI PURNOMO|7F;BAGUS SATRIO WIBOWO|8B;ARKA ANZALA RIZQI|8C;BAHYU FARANDY DAARIS|8C;MUHAMAD FARY ARDYAN|8C;CARRELZIO HAVIZT|8D;MUHAMMAD RAFA ROIHANAFI|8D;MUHAMMAD HAEDAR ALI|8E;RAFKA NUR RENDRA|8E;PUTRI DIAN WIJAYA KUSUMA|8F;NUR FIKRI MAULANA|9A;KHORIB AL-BUKHORI|9C;MUHAMMAD AZWAR ANNAS|9C;ZAENAL MUSTAQIM|9D';
+const SAMPLE={
+'2026-10-03':{on:false},
+'2026-10-10':{materi:'Pengenalan Rebana & Pukulan Dasar',isi:'Kegiatan diawali dengan pembukaan dan pengenalan ekstrakurikuler rebana kepada peserta didik. Pembina menyampaikan tujuan kegiatan serta pentingnya kedisiplinan, kekompakan, dan kerja sama dalam bermain rebana. Selanjutnya, pelatih memperkenalkan alat musik rebana beserta teknik dasar penggunaannya. Peserta didik kemudian diberikan contoh beberapa pola pukulan dasar dan mencoba mempraktikkannya secara bersama-sama.\n\nPada sesi akhir, peserta didik melakukan latihan sederhana secara berkelompok untuk melatih kemampuan mengikuti tempo dan menjaga kekompakan.',hasil:'Peserta didik mengenal alat musik rebana dan fungsi dasarnya, memahami teknik dasar dalam memainkan rebana, dan mampu mengikuti beberapa pola pukulan sederhana.\n\nKendala: beberapa peserta didik masih mengalami kesulitan dalam menjaga tempo dan membedakan pola pukulan. Diperlukan latihan secara bertahap dan berulang agar peserta didik semakin terbiasa.',rencana:'Penguatan teknik pukulan dasar.\nLatihan pola ritme secara berkelompok.'},
+'2026-10-17':{materi:'Variasi Pola Pukulan',isi:'Kegiatan diawali dengan pembukaan dan pemanasan sederhana untuk mempersiapkan peserta didik. Pembina kemudian melakukan pengulangan singkat mengenai materi yang telah dipelajari pada pertemuan pertama. Pelatih memberikan contoh beberapa pola pukulan dasar dan variasinya. Peserta didik mengikuti contoh tersebut secara bertahap, dimulai dari tempo lambat kemudian ditingkatkan sesuai kemampuan peserta didik. Selanjutnya, peserta didik dibagi menjadi beberapa kelompok untuk berlatih memainkan pola pukulan secara bersama-sama. Pelatih memberikan arahan mengenai ketepatan ketukan, tempo, dan kekompakan antaranggota kelompok.',hasil:'Peserta didik mampu mengingat kembali teknik dasar memainkan rebana, memainkan pola pukulan dasar dengan lebih baik dan mengenal variasi pola pukulan sederhana.\n\nNamun sebagian peserta didik masih belum konsisten dalam menjaga tempo dan terkadang mengikuti pukulan teman di sekitarnya. Beberapa peserta didik juga masih memerlukan bimbingan dalam melakukan variasi pola pukulan.'},
+'2026-10-24':{materi:'Kombinasi Pola & Irama Lagu',isi:'Kegiatan diawali dengan pembukaan dan pengulangan materi sebelumnya. Pelatih kemudian memberikan contoh kombinasi pola pukulan dan peserta didik mengikutinya secara bersama-sama. Selanjutnya, peserta didik mulai berlatih memainkan rebana mengikuti irama lagu sederhana. Peserta didik dibagi dalam beberapa kelompok dengan pola pukulan yang berbeda agar permainan terdengar lebih teratur dan harmonis. Pelatih memberikan koreksi terhadap tempo, ketepatan pukulan, dan kekompakan kelompok.',hasil:'Peserta didik mampu memainkan kombinasi pola pukulan sederhana, mengikuti irama lagu dengan rebana dan memahami pembagian pola pukulan dalam kelompok. Namun beberapa peserta didik masih mengalami kesulitan dalam mempertahankan tempo ketika pola pukulan mulai dikombinasikan dengan irama lagu.',rencana:'Penguatan pola pukulan.\nLatihan lagu secara utuh.\nMeningkatkan kekompakan dan ketepatan tempo antarpemain.'},
+'2026-10-31':{waktu:'13.30 - 15.00',materi:'Lagu Utuh & Evaluasi',isi:'Kegiatan diawali dengan pengulangan pola pukulan dan variasi ritme yang telah dipelajari pada pertemuan sebelumnya. Pelatih kemudian membimbing peserta didik untuk memainkan lagu rebana secara utuh dari awal hingga akhir. Peserta didik berlatih secara berkelompok dengan memperhatikan ketepatan pola pukulan, tempo, irama, dan kekompakan. Setelah latihan, setiap kelompok diberikan kesempatan untuk memainkan lagu sebagai bentuk evaluasi kemampuan.',hasil:'Peserta didik mampu memainkan pola pukulan yang telah dipelajari, memainkan lagu secara utuh, kemudian kekompakan dan kemampuan menjaga tempo mengalami peningkatan. Namun sebagian peserta didik masih memerlukan latihan untuk menjaga kestabilan tempo dan ketepatan pola pukulan, terutama ketika memainkan lagu secara utuh.',rencana:'Pemantapan lagu yang telah dipelajari.\nPeningkatan kekompakan.\nPersiapan penampilan apabila terdapat kegiatan sekolah yang membutuhkan penampilan rebana.'}};
+const DEF={cfg:{kop1:'PEMERINTAH KABUPATEN KENDAL',kop2:'SMP NEGERI 3 KALIWUNGU',kop3:'Desa Karangtengah  Kec. Kaliwungu  Kab. Kendal ☎ (0294) 3690440',kop4:'Kendal Kode Pos * 51372 Website : https://www.smpn3kaliwungu.sch.id/',sk:'SMP N 3 Kaliwungu',jenis:'REBANA',sem:'GANJIL',tahun:'2026-2027',tempat:'SMP N 3 Kaliwungu',kepsek:'Nurhidayah, S.Pd.',nipKs:'197506042005012011',waka:'Indah Dwi Astuti, S.Pd.',nipWk:'199309152022212006',pembina:'Yusril Ainul Yakin, S.Pd',nipPb:'',pelatih:'Frenki Fafuza',nipPl:''},ym:'2026-10',hari:6,siswa:SISWA.split(';').join('\n'),meets:{}};
+let S=DEF,tab='d',mode='p',fotos=[];
+try{const x=localStorage.getItem('rebana-v2');if(x)S=JSON.parse(x)}catch(e){}
+const save=()=>{try{localStorage.setItem('rebana-v2',JSON.stringify(S))}catch(e){}};
+const c=()=>S.cfg;
+function dates(){const[y,m]=S.ym.split('-').map(Number),r=[],n=new Date(y,m,0).getDate();
+for(let d=1;d<=n;d++)if(new Date(y,m-1,d).getDay()==S.hari){const k=`${S.ym}-${String(d).padStart(2,'0')}`;
+S.meets[k]??={on:true,waktu:'11.30 - 13.00',materi:'',isi:'',hasil:'',rencana:'',penutup:'',hadir:{},nilai:{},...(SAMPLE[k]||{})};r.push(k)}return r}
+const on=()=>dates().filter(k=>S.meets[k].on);
+const dt=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const tgl=k=>{const d=dt(k);return`${d.getDate()} ${BL[d.getMonth()]} ${d.getFullYear()}`};
+const hr=k=>HR[dt(k).getDay()];
+const eom=()=>{const[y,m]=S.ym.split('-').map(Number);return`${new Date(y,m,0).getDate()} ${BL[m-1]} ${y}`};
+const sts=()=>S.siswa.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const p=l.split(/[|\t]/);return{n:p[0].trim(),k:(p[1]||'').trim()}});
+const nl=(m,k,i)=>m.nilai[i]??3;
+const pred=a=>a>3.75?['A','SANGAT BAIK']:a>2.5?['B','BAIK']:a>1.5?['C','CUKUP BAIK']:['D','KURANG BAIK'];
+const f=(p,l,v,t='text')=>`<label>${l}<input data-k="${p}" type="${t}" value="${esc(v)}"></label>`;
+const ta=(p,l,v,r=3,ph='')=>`<label>${l}<textarea data-k="${p}" rows="${r}" placeholder="${ph}">${esc(v)}</textarea></label>`;
+document.addEventListener('input',e=>{const t=e.target,k=t.dataset.k;if(!k)return;const p=k.split('|');let o=S;for(let i=0;i<p.length-1;i++)o=o[p[i]];
+let v=t.type=='checkbox'?t.checked:t.value;if(t.dataset.n)v=+v;o[p[p.length-1]]=v;save()});
+function nav(){$('#nav').innerHTML=[['d','1. Data'],['m','2. Pertemuan'],['h','3. Hadir & Nilai'],['r','4. Laporan']].map(([k,l])=>`<button class="${tab==k?'on':''}" onclick="go('${k}')">${l}</button>`).join('')}
+function go(t){tab=t;nav();$('#rep').style.display=t=='r'?'block':'none';
+$('#ui').innerHTML=({d:tD,m:tM,h:tH,r:tR})[t]();if(t=='r')rep()}
+function tD(){const k=c();return`<div class="card"><b>Periode</b><div class="g">${f('ym','Bulan laporan',S.ym,'month')}<label>Hari ekstra<select data-k="hari" data-n="1">${HR.map((h,i)=>`<option value="${i}" ${S.hari==i?'selected':''}>${h}</option>`).join('')}</select></label>${f('cfg|jenis','Jenis ekstrakurikuler',k.jenis)}${f('cfg|sem','Semester',k.sem)}${f('cfg|tahun','Tahun pelajaran',k.tahun)}${f('cfg|tempat','Tempat kegiatan',k.tempat)}</div></div>
+<div class="card"><b>Kop surat</b> <small>Teks kop dan logo tetap (sesuai kop asli sekolah).</small><div class="g">${f('cfg|sk','Nama singkat sekolah (untuk notula)',k.sk)}</div></div>
+<div class="card"><b>Pejabat</b><div class="g">${f('cfg|kepsek','Kepala sekolah',k.kepsek)}${f('cfg|nipKs','NIP',k.nipKs)}${f('cfg|waka','Waka kesiswaan',k.waka)}${f('cfg|nipWk','NIP',k.nipWk)}${f('cfg|pembina','Pembina / notulis',k.pembina)}${f('cfg|nipPb','NIP pembina',k.nipPb)}${f('cfg|pelatih','Pelatih',k.pelatih)}${f('cfg|nipPl','NIP pelatih',k.nipPl)}</div></div>
+<div class="card">${ta('siswa','Daftar siswa: satu baris, format Nama|Kelas',S.siswa,12)}<small>${sts().length} siswa. Urutan baris dipakai untuk presensi dan nilai: jangan diurutkan ulang setelah mengisi.</small></div>`}
+function tM(){const D=dates();return`<small>Hari ${HR[S.hari]} di ${BL[+S.ym.slice(5)-1]} ${S.ym.slice(0,4)}. Hilangkan centang pada tanggal tanpa kegiatan.</small>`+D.map(k=>{const m=S.meets[k],p=`meets|${k}|`;return`<div class="card"><label style="font-size:14px"><input type="checkbox" data-k="${p}on" ${m.on?'checked':''}> <b>${hr(k)}, ${tgl(k)}</b></label><div class="g">${f(p+'waktu','Waktu (WIB)',m.waktu)}${f(p+'materi','Materi (untuk jurnal)',m.materi)}</div>${ta(p+'isi','Isi kegiatan',m.isi,5)}${ta(p+'hasil','Hasil & kendala',m.hasil,4)}${ta(p+'rencana','Rencana pertemuan berikutnya (satu butir per baris)',m.rencana,3)}${ta(p+'penutup','Penutup (kosong = teks otomatis)',m.penutup,2)}</div>`}).join('')}
+function tH(){const D=on(),st=sts();
+const hd=D.map(k=>`<th>${dt(k).getDate()}<br><button type="button" class="sm" onclick="all_('${k}')">semua</button> <button type="button" class="sm del" onclick="clr_('${k}')">hapus</button></th>`).join('');
+const a=st.map((s,i)=>`<tr><td>${i+1}. ${esc(s.n)} <small>${s.k}</small></td>${D.map(k=>`<td><input type="checkbox" data-k="meets|${k}|hadir|${i}" ${S.meets[k].hadir[i]?'checked':''}></td>`).join('')}</tr>`).join('');
+const b=st.map((s,i)=>`<tr><td>${i+1}. ${esc(s.n)}</td>${D.map(k=>`<td><select data-k="meets|${k}|nilai|${i}" data-n="1">${[4,3,2,1].map(v=>`<option ${nl(S.meets[k],k,i)==v?'selected':''}>${v}</option>`).join('')}</select></td>`).join('')}</tr>`).join('');
+return`<div class="card sc"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px"><div><b>Presensi siswa</b> <small>(belum ada yang tercentang = belum diisi)</small></div><button type="button" class="del" onclick="clrAll()">Hapus semua absensi</button></div><table class="u"><tr><th>Nama</th>${hd}</tr>${a}</table></div><div class="card sc"><b>Nilai per pertemuan</b> <small>(4 sangat baik, 1 kurang; bawaan 3)</small><table class="u"><tr><th>Nama</th>${D.map(k=>`<th>${dt(k).getDate()}</th>`).join('')}</tr>${b}</table></div>`}
+function all_(k){sts().forEach((s,i)=>S.meets[k].hadir[i]=true);save();go('h')}
+function clr_(k){S.meets[k].hadir={};save();go('h')}
+function clrAll(){if(!confirm('Hapus semua centang absensi pada seluruh pertemuan bulan ini?'))return;dates().forEach(k=>{S.meets[k].hadir={}});save();go('h')}
+function tR(){return`<div class="card"><button class="${mode=='p'?'on':''}" onclick="mode='p';go('r')">Perangkat ekstra</button> <button class="${mode=='n'?'on':''}" onclick="mode='n';go('r')">Notula + dokumentasi</button> <button class="pri" onclick="cetakPdf()">Cetak / simpan PDF (F4)</button> <button class="pri" onclick="dlWord()">Simpan Word (.doc)</button> <button onclick="dl()">Unduh .html</button>
+<p><label>Foto dokumentasi (untuk halaman notula)<input type="file" accept="image/*" multiple onchange="ph(this.files)"></label><small>${fotos.length} foto. Foto tidak tersimpan setelah halaman ditutup.</small> <button onclick="fotos=[];go('r')">Hapus foto</button></p></div>`}
+function ph(fs){[...fs].forEach(fl=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const z=Math.min(1,900/im.width),cv=document.createElement('canvas');cv.width=im.width*z;cv.height=im.height*z;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);fotos.push(cv.toDataURL('image/jpeg',.8));go('r')};im.src=r.result};r.readAsDataURL(fl)})}
+function cetakPdf(){const t=document.title;document.title='';window.print();setTimeout(()=>{document.title=t},500)}
+function triggerSave(blob,filename){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function dl(){const h=`<!doctype html><meta charset=utf-8><title></title><style>${document.querySelector('style').textContent}#rep{display:block!important}</style><section id=rep>${$('#rep').innerHTML}</section>`;triggerSave(new Blob([h],{type:'text/html;charset=utf-8'}),`laporan-rebana-${S.ym}-${mode}.html`)}
+function dlWord(){
+  const box=document.createElement('div');
+  box.innerHTML=$('#rep').innerHTML;
+  box.querySelectorAll('.np').forEach(el=>el.remove());
+  box.querySelectorAll('.kop').forEach(el=>{
+    const imgs=el.querySelectorAll('img');
+    const tx=el.querySelector('.tx')?.innerHTML||'';
+    const lImg=imgs[0]&&imgs[0].src.startsWith('data:')?`<img src="${imgs[0].src}" width="72" height="86" style="width:19mm;height:23mm">`:'';
+    const rImg=imgs[1]&&imgs[1].src.startsWith('data:')?`<img src="${imgs[1].src}" width="72" height="86" style="width:19mm;height:23mm">`:'';
+    const tb=document.createElement('table');
+    tb.setAttribute('style','width:100%;border-collapse:collapse;border-bottom:3pt double #000;margin-bottom:8pt');
+    tb.innerHTML=`<tr><td style="width:21mm;text-align:center;vertical-align:middle;border:0;padding:2pt">${lImg}</td><td style="text-align:center;vertical-align:middle;border:0;padding:2pt;line-height:1.25">${tx}</td><td style="width:21mm;text-align:center;vertical-align:middle;border:0;padding:2pt">${rImg}</td></tr>`;
+    el.replaceWith(tb);
+  });
+  box.querySelectorAll('.sg').forEach(el=>{
+    const cols=[...el.children];
+    const w=Math.floor(100/Math.max(1,cols.length));
+    const tb=document.createElement('table');
+    tb.setAttribute('style','width:100%;border-collapse:collapse;margin-top:14pt');
+    tb.innerHTML=`<tr>${cols.map(c=>`<td style="width:${w}%;text-align:center;vertical-align:top;border:0;padding:2pt">${c.innerHTML}</td>`).join('')}</tr>`;
+    el.replaceWith(tb);
+  });
+  box.querySelectorAll('.ph').forEach(el=>{
+    const imgs=[...el.querySelectorAll('img')];
+    if(!imgs.length){el.remove();return;}
+    let rows='';
+    for(let i=0;i<imgs.length;i+=2){
+      const c1=`<td style="width:50%;padding:4pt;text-align:center;border:0"><img src="${imgs[i].src}" width="320" height="215" style="width:88mm;height:58mm"></td>`;
+      const c2=imgs[i+1]?`<td style="width:50%;padding:4pt;text-align:center;border:0"><img src="${imgs[i+1].src}" width="320" height="215" style="width:88mm;height:58mm"></td>`:`<td style="width:50%;border:0"></td>`;
+      rows+=`<tr>${c1}${c2}</tr>`;
+    }
+    const tb=document.createElement('table');
+    tb.setAttribute('style','width:100%;border-collapse:collapse');
+    tb.innerHTML=rows;
+    el.replaceWith(tb);
+  });
+  const pages=[...box.querySelectorAll('.page')].map(p=>p.innerHTML).join('<br clear="all" style="page-break-before:always">');
+  const wordDoc=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title></title><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]--><style>@page Section1{size:215mm 330mm;margin:12mm 12mm 12mm 12mm;mso-header-margin:0mm;mso-footer-margin:0mm;mso-paper-source:0}div.Section1{page:Section1}body{font-family:"Times New Roman",serif;font-size:11pt;line-height:1.35;color:#000}h3{text-align:center;margin:6pt 0;font-size:12pt}.l1{font:14pt Arial,sans-serif}.l2{font:bold 16pt Arial,sans-serif}.l3{font:12pt "Times New Roman",serif}.l4{font:11pt Calibri,sans-serif;color:#0563c1}.t{border-collapse:collapse;width:100%;margin:6pt 0}.t td,.t th{border:1px solid #000;padding:2pt 4pt;vertical-align:top}.c{text-align:center}.in{border-collapse:collapse;margin:4pt 0}.in td{border:0;padding:1pt 4pt 1pt 0}.in td:first-child{width:110pt}p{margin:4pt 0;text-align:justify}ul{margin:2pt 0 6pt}</style></head><body><div class="Section1">${pages}</div></body></html>`;
+  triggerSave(new Blob(['\ufeff',wordDoc],{type:'application/msword;charset=utf-8'}),`laporan-rebana-${S.ym}-${mode}.doc`);
+}
+const LG={l:'LOGO_BASE64',r:'LOGO_BASE64'};
+const kop=()=>`<div class="kop"><img src="${LG.l}" alt="Logo Kabupaten Kendal"><div class="tx"><div class="l1">PEMERINTAH KABUPATEN KENDAL</div><div class="l2">SMP NEGERI 3 KALIWUNGU</div><div class="l3">Desa Karangtengah&nbsp; Kec. Kaliwungu&nbsp; Kab. Kendal ☎ (0294) 3690440</div><div class="l4">Kendal Kode Pos * 51372 Website : <u>https://www.smpn3kaliwungu.sch.id/</u></div></div><img src="${LG.r}" alt="Logo SMP Negeri 3 Kaliwungu"></div>`;
+const info=a=>`<table class="in">${a.map(([k,v])=>`<tr><td>${k}</td><td>: ${esc(v)}</td></tr>`).join('')}</table>`;
+const sig=(cols)=>`<div class="sg">${cols.map(x=>`<div>${x.pre||'&nbsp;'}<br>${x.role}<br><br><br><br><u>${esc(x.name)}</u><br>NIP. ${esc(x.nip)}</div>`).join('')}</div>`;
+const KS=pre=>({pre,role:'Kepala Sekolah,',name:c().kepsek,nip:c().nipKs});
+const WK=()=>({role:'Waka Kesiswaan',name:c().waka,nip:c().nipWk});
+const PB=()=>({pre:`Kaliwungu, ${eom()}`,role:'Pembina Ekstrakurikuler,',name:c().pembina,nip:c().nipPb});
+const pg=x=>`<div class="page">${x}</div>`;
+const meta=()=>info([['Jenis Ekstrakurikuler',c().jenis],['Semester / Tahun',`${c().sem} / ${c().tahun}`]]);
+function rep(){const D=on(),st=sts(),B=BL[+S.ym.slice(5)-1]+' '+S.ym.slice(0,4);let o='';
+if(!D.length){$('#rep').innerHTML='<p class="np">Tidak ada pertemuan aktif.</p>';return}
+if(mode=='p'){
+const hs=D.map((k,i)=>`<th>Minggu ${RM[i]}<br><small>${dt(k).getDate()}</small></th>`).join('');
+const jr=D.map((k,i)=>{const m=S.meets[k],h=Object.keys(m.hadir).filter(x=>m.hadir[x]&&x<st.length).length;return`<tr><td class="c">${i+1}</td><td>${hr(k)}/${tgl(k)}</td><td class="c">${esc(m.waktu)}</td><td>${esc(m.materi)}</td><td class="c">${h}</td><td class="c">${st.length-h}</td><td class="c">${st.length}</td><td class="c">Presensi Terlampir</td></tr>`}).join('');
+o+=pg(`${kop()}<h3>JURNAL KEGIATAN PENGEMBANGAN DIRI</h3>${info([['Jenis Ekstrakurikuler',c().jenis],['Jumlah Peserta',st.length+' Siswa'],['Semester / Tahun',`${c().sem} / ${c().tahun}`]])}<table class="t"><tr><th rowspan="2">No</th><th rowspan="2">Hari / Tanggal</th><th rowspan="2">Waktu</th><th rowspan="2">Materi</th><th colspan="3">Presensi Siswa</th><th rowspan="2">Keterangan</th></tr><tr><th>Hadir</th><th>Tidak Hadir</th><th>Jumlah Peserta</th></tr>${jr}</table>${sig([{pre:'&nbsp;',role:'Pembina Ekstrakurikuler,',name:c().pembina,nip:c().nipPb},{pre:`Kaliwungu, ${eom()}`,role:'Pelatih Ekstrakurikuler,',name:c().pelatih,nip:c().nipPl}])}${sig([KS('Mengetahui'),WK()])}`);
+const hp=(t,rows)=>pg(`${kop()}<h3>${t}<br>KEGIATAN PENGEMBANGAN DIRI</h3>${meta()}<table class="t"><tr><th rowspan="2">No</th><th rowspan="2">Nama</th><th colspan="${D.length}">Pertemuan Bulan ${B}</th></tr><tr>${hs}</tr>${rows.map((n,i)=>`<tr><td class="c">${i+1}</td><td>${esc(n)}</td>${D.map(()=>'<td style="height:26px"></td>').join('')}</tr>`).join('')}</table>${sig([KS('Mengetahui'),{pre:`Kaliwungu, ${eom()}`,...WK()}])}`);
+o+=hp('DAFTAR HADIR PEMBINA & PELATIH',[c().pembina,c().pelatih,'']);
+o+=hp('DAFTAR HADIR PELATIH',[c().pelatih,'','']);
+o+=pg(`${kop()}<h3>DAFTAR HADIR PESERTA KEGIATAN PENGEMBANGAN DIRI</h3>${info([['Jenis Ekstrakurikuler',c().jenis],['Semester / Tahun',`${c().sem} / ${c().tahun}`],['Hari Ekstra',HR[S.hari]]])}<table class="t"><tr><th rowspan="2">No</th><th rowspan="2">Nama Siswa</th><th rowspan="2">Kelas</th><th colspan="${D.length}">Pertemuan Bulan ${B}</th></tr><tr>${hs}</tr>${st.map((s,i)=>`<tr><td class="c">${i+1}</td><td>${esc(s.n)}</td><td class="c">${esc(s.k)}</td>${D.map(k=>`<td class="c">${S.meets[k].hadir[i]?'✓':''}</td>`).join('')}</tr>`).join('')}</table>${sig([KS('Mengetahui'),WK(),PB()])}`);
+const nr=st.map((s,i)=>{const v=D.map(k=>nl(S.meets[k],k,i)),a=v.reduce((x,y)=>x+y,0)/v.length,[p,t]=pred(a);return`<tr><td class="c">${i+1}</td><td>${esc(s.n)}</td><td class="c">${esc(s.k)}</td>${v.map(x=>`<td class="c">${x}</td>`).join('')}<td class="c">${a.toFixed(2).replace(/\.?0+$/,'')}</td><td class="c">${p}</td><td style="font-size:10px">Peserta didik mempunyai kehadiran, kedisiplinan, dan keterampilan memainkan rebana dengan ${t}.</td></tr>`}).join('');
+o+=pg(`${kop()}<h3>DAFTAR NILAI EKSTRAKURIKULER / PENGEMBANGAN DIRI</h3>${info([['Jenis Ekstrakurikuler',c().jenis],['Semester / Tahun',`${c().sem} / ${c().tahun}`],['Periode',B]])}<table class="t"><tr><th rowspan="2">No</th><th rowspan="2">Nama Siswa</th><th rowspan="2">Kelas</th><th colspan="${D.length}">Nilai</th><th rowspan="2">Rata-rata</th><th rowspan="2">Predikat</th><th rowspan="2">Deskripsi</th></tr><tr>${D.map((k,i)=>`<th>${i+1}</th>`).join('')}</tr>${nr}</table>${sig([KS('Mengetahui'),WK(),PB()])}`)}
+else{D.forEach((k,i)=>{const m=S.meets[k],rn=m.rencana.split('\n').filter(x=>x.trim()),P=s=>s.split(/\n\s*\n|\n/).filter(x=>x.trim()).map(x=>`<p>${esc(x)}</p>`).join('');
+o+=pg(`<h3>NOTULA KEGIATAN EKSTRAKURIKULER ${esc(c().jenis)}<br>MINGGU ${ORD[i].toUpperCase()}</h3>${info([['Hari/Tanggal',`${hr(k)}, ${tgl(k)}`],['Waktu',m.waktu+' WIB'],['Tempat Kegiatan',c().tempat],['Pelatih',c().pelatih],['Notulis',c().pembina],['Peserta','Siswa anggota ekstrakurikuler '+c().jenis]])}<p><b>Isi Kegiatan</b></p>${P(m.isi)}<p><b>Hasil Kegiatan</b></p>${P(m.hasil)}${rn.length?`<p>Pada pertemuan berikutnya, kegiatan akan difokuskan pada:</p><ul>${rn.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<p><b>Penutup</b></p><p>${esc(m.penutup||`Kegiatan ekstrakurikuler rebana minggu ${ORD[i].toLowerCase()} berjalan dengan baik dan peserta didik mengikuti kegiatan dengan antusias. Kegiatan ditutup dengan evaluasi dan arahan untuk pertemuan berikutnya.`)}</p>${sig([{pre:'Mengetahui',role:'Kepala '+esc(c().sk),name:c().kepsek,nip:c().nipKs},{pre:`Kaliwungu, ${tgl(k)}`,role:'Notulis,',name:c().pembina,nip:c().nipPb}])}`)});
+o+=pg(`<h3>DOKUMENTASI KEGIATAN ${esc(c().jenis)}</h3><div class="ph">${fotos.map(s=>`<img src="${s}" alt="Dokumentasi">`).join('')||'<p class="np">Belum ada foto. Unggah di atas.</p>'}</div>`)}
+$('#rep').innerHTML=o}
+go('d');
+</script></body></html>
