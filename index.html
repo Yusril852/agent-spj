@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Laporan Bulanan Ekstra Rebana</title>
@@ -105,8 +105,8 @@ function all_(k){sts().forEach((s,i)=>S.meets[k].hadir[i]=true);save();go('h')}
 function clr_(k){S.meets[k].hadir={};save();go('h')}
 function clrAll(){if(!confirm('Hapus semua centang absensi pada seluruh pertemuan bulan ini?'))return;dates().forEach(k=>{S.meets[k].hadir={}});save();go('h')}
 function tR(){return`<div class="card"><button class="${mode=='p'?'on':''}" onclick="mode='p';go('r')">Perangkat ekstra</button> <button class="${mode=='n'?'on':''}" onclick="mode='n';go('r')">Notula + dokumentasi</button> <button class="pri" onclick="cetakPdf()">Cetak / simpan PDF (F4)</button> <button class="pri" onclick="dlWord()">Simpan Word (.doc)</button> <button onclick="dl()">Unduh .html</button>
-<p><label>Foto dokumentasi (untuk halaman notula)<input type="file" accept="image/*" multiple onchange="ph(this.files)"></label><small>${fotos.length} foto. Foto tidak tersimpan setelah halaman ditutup.</small> <button onclick="fotos=[];go('r')">Hapus foto</button></p></div>`}
-function ph(fs){[...fs].forEach(fl=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const z=Math.min(1,900/im.width),cv=document.createElement('canvas');cv.width=im.width*z;cv.height=im.height*z;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);fotos.push(cv.toDataURL('image/jpeg',.8));go('r')};im.src=r.result};r.readAsDataURL(fl)})}
+<p><label>Foto dokumentasi (untuk halaman notula, maks. 4)<input type="file" accept="image/*" multiple ${fotos.length>=4?'disabled':''} onchange="ph(this.files)"></label><small>${fotos.length}/4 foto. Foto tidak tersimpan setelah halaman ditutup.</small> <button onclick="fotos=[];go('r')">Hapus foto</button></p></div>`}
+function ph(fs){const s=4-fotos.length;if(s<=0){alert('Maksimal hanya 4 foto.');return}if(fs.length>s)alert('Maksimal hanya 4 foto. Hanya '+s+' foto pertama yang ditambahkan.');[...fs].slice(0,s).forEach(fl=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{if(fotos.length>=4)return;const z=Math.min(1,900/im.width),cv=document.createElement('canvas');cv.width=im.width*z;cv.height=im.height*z;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);fotos.push(cv.toDataURL('image/jpeg',.8));go('r')};im.src=r.result};r.readAsDataURL(fl)})}
 function cetakPdf(){const t=document.title;document.title='';window.print();setTimeout(()=>{document.title=t},500)}
 function triggerSave(blob,filename){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 function dl(){const h=`<!doctype html><meta charset=utf-8><title></title><style>${document.querySelector('style').textContent}#rep{display:block!important}</style><section id=rep>${$('#rep').innerHTML}</section>`;triggerSave(new Blob([h],{type:'text/html;charset=utf-8'}),`laporan-rebana-${S.ym}-${mode}.html`)}
@@ -181,5 +181,6 @@ o+=pg(`<h3>DOKUMENTASI KEGIATAN ${esc(c().jenis)}</h3><div class="ph">${fotos.ma
 $('#rep').innerHTML=o}
 go('d');
 </script></body></html>
+
 
 
